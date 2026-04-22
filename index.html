@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Greta's Cafetería – Slow mornings, honest coffee, and the warmth of Sayulita's Pacific coast.">
+<title>Greta's Cafetería – Sayulita, Nayarit</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --clay:    #BF7B52;
+  --terra:   #965438;
+  --deep:    #6B3621;
+  --cream:   #F4EAD5;
+  --warm:    #EAD9BC;
+  --paper:   #F9F4EA;
+  --ink:     #221509;
+  --moss:    #5C6B48;
+  --gold:    #C9973A;
+  --fog:     #937865;
+  --fog-lt:  #C4B09A;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+img { display:block; width:100%; height:100%; object-fit:cover; }
+
+/* NAV */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 5rem;
+  transition: all 0.4s;
+}
+nav.scrolled {
+  background: rgba(249,244,234,0.93);
+  backdrop-filter: blur(14px);
+  padding: 1rem 5rem;
+  border-bottom: 1px solid rgba(191,123,82,0.15);
+  box-shadow: 0 4px 40px rgba(34,21,9,0.06);
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif; font-size:1.5rem;
+  color:var(--ink); text-decoration:none; letter-spacing:-0.01em;
+}
+.nav-logo span { color:var(--terra); font-style:italic; }
+
+.nav-links { display:flex; align-items:center; gap:2.5rem; list-style:none; }
+.nav-links a {
+  font-size:0.78rem; font-weight:400; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--fog); text-decoration:none; transition:color 0.25s;
+}
+.nav-links a:hover { color:var(--terra); }
+.nav-links .pill {
+  background:var(--terra); color:var(--cream) !important;
+  padding:0.5rem 1.4rem; border-radius:100px; font-weight:500;
+  transition:background 0.25s !important;
+}
+.nav-links .pill:hover { background:var(--deep) !important; }
+
+.lang-btn { display:flex; gap:0.2rem; align-items:center; margin-left:0.5rem; }
+.lang-btn button {
+  font-family:'DM Sans',sans-serif; background:none; border:none;
+  font-size:0.72rem; letter-spacing:0.12em; color:var(--fog-lt);
+  cursor:pointer; padding:2px 6px; transition:color 0.2s;
+}
+.lang-btn button.on, .lang-btn button:hover { color:var(--terra); }
+.lang-btn span { color:rgba(191,123,82,0.3); font-size:0.7rem; }
+
+/* HERO */
+.hero { height:100vh; position:relative; overflow:hidden; display:flex; align-items:flex-end; }
+.hero-bg { position:absolute; inset:0; }
+.hero-bg img { width:100%; height:100%; object-fit:cover; object-position:center 60%; }
+.hero-bg::after {
+  content:''; position:absolute; inset:0;
+  background: linear-gradient(to top, rgba(34,21,9,0.82) 0%, rgba(34,21,9,0.35) 50%, rgba(34,21,9,0.08) 100%);
+}
+.hero-content { position:relative; z-index:2; padding:0 5rem 6rem; max-width:780px; }
+
+.hero-tag {
+  display:inline-flex; align-items:center; gap:0.6rem;
+  background:rgba(201,151,58,0.18); border:1px solid rgba(201,151,58,0.35);
+  color:var(--gold); padding:0.4rem 1rem; border-radius:100px;
+  font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase;
+  margin-bottom:1.8rem; opacity:0; animation:up 0.8s ease 0.3s forwards;
+}
+.hero-h1 {
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(3.5rem,7vw,7rem); line-height:0.95;
+  color:var(--cream); margin-bottom:1.6rem; letter-spacing:-0.02em;
+  opacity:0; animation:up 0.9s ease 0.5s forwards;
+}
+.hero-h1 i { font-style:italic; color:var(--gold); }
+.hero-p {
+  font-family:'Libre Baskerville',serif; font-style:italic;
+  font-size:1.05rem; color:rgba(244,234,213,0.65); line-height:1.8;
+  max-width:460px; margin-bottom:2.8rem;
+  opacity:0; animation:up 0.9s ease 0.7s forwards;
+}
+.hero-btns { display:flex; gap:1rem; opacity:0; animation:up 0.9s ease 0.9s forwards; }
+
+.btn-a {
+  background:var(--clay); color:var(--cream);
+  padding:0.95rem 2.4rem; border-radius:100px;
+  font-size:0.78rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase;
+  text-decoration:none; border:none; cursor:pointer; transition:all 0.3s; display:inline-block;
+}
+.btn-a:hover { background:var(--deep); transform:translateY(-2px); }
+
+.btn-b {
+  background:transparent; color:rgba(244,234,213,0.75);
+  padding:0.95rem 2.4rem; border-radius:100px;
+  font-size:0.78rem; font-weight:400; letter-spacing:0.1em; text-transform:uppercase;
+  text-decoration:none; border:1px solid rgba(244,234,213,0.25); cursor:pointer; transition:all 0.3s; display:inline-block;
+}
+.btn-b:hover { border-color:rgba(244,234,213,0.6); color:var(--cream); }
+
+.hero-float {
+  position:absolute; right:5rem; bottom:5rem;
+  background:rgba(249,244,234,0.1); backdrop-filter:blur(20px);
+  border:1px solid rgba(244,234,213,0.15); border-radius:16px;
+  padding:1.6rem 2rem; z-index:2;
+  opacity:0; animation:fadein 0.8s ease 1.2s forwards; min-width:220px;
+}
+.hero-float .fl { font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin-bottom:0.3rem; }
+.hero-float .fv { font-family:'DM Serif Display',serif; font-size:1.6rem; color:var(--cream); line-height:1.1; }
+.hero-float .fm { font-size:0.75rem; color:rgba(244,234,213,0.45); margin-top:0.3rem; }
+
+.scroll-ln {
+  position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:0.5rem;
+  opacity:0; animation:fadein 1s ease 1.6s forwards; z-index:2;
+}
+.scroll-ln span { font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(244,234,213,0.35); }
+.scroll-ln div { width:1px; height:42px; background:linear-gradient(to bottom,rgba(201,151,58,0.7),transparent); animation:scrollp 2.5s ease-in-out infinite; }
+
+/* TICKER */
+.ticker { background:var(--terra); overflow:hidden; padding:0.85rem 0; white-space:nowrap; }
+.ticker-track { display:inline-flex; animation:scrollx 24s linear infinite; }
+.ticker-item {
+  display:inline-flex; align-items:center; gap:1.4rem; padding:0 2.5rem;
+  font-size:0.7rem; font-weight:400; letter-spacing:0.18em; text-transform:uppercase;
+  color:rgba(244,234,213,0.8);
+}
+.tdot { width:4px; height:4px; background:var(--gold); border-radius:50%; flex-shrink:0; }
+
+/* SHARED */
+.label {
+  font-size:0.65rem; font-weight:500; letter-spacing:0.3em; text-transform:uppercase;
+  color:var(--clay); display:flex; align-items:center; gap:0.7rem; margin-bottom:1rem;
+}
+.label::before { content:''; width:24px; height:1px; background:currentColor; }
+
+.h2 {
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(2rem,3.8vw,3.8rem); line-height:1.05;
+  color:var(--ink); letter-spacing:-0.02em; margin-bottom:1.2rem;
+}
+.h2 i { font-style:italic; color:var(--terra); }
+
+.body-txt {
+  font-family:'Libre Baskerville',serif; font-style:italic;
+  font-size:1rem; color:var(--fog); line-height:1.85;
+}
+
+/* ABOUT */
+.about { display:grid; grid-template-columns:1fr 1fr; min-height:85vh; }
+.about-img-wrap { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:4px; }
+.aimg { overflow:hidden; }
+.aimg img { transition:transform 0.6s ease; }
+.aimg:hover img { transform:scale(1.05); }
+.aimg.tall { grid-row:1/3; }
+.about-body { display:flex; flex-direction:column; justify-content:center; padding:6rem 5rem; background:var(--paper); }
+
+.stats { display:flex; gap:3rem; margin-top:3rem; padding-top:2.5rem; border-top:1px solid rgba(191,123,82,0.2); }
+.stat .n { font-family:'DM Serif Display',serif; font-size:2.6rem; color:var(--terra); letter-spacing:-0.03em; line-height:1; margin-bottom:0.2rem; }
+.stat .l { font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--fog-lt); }
+
+/* MENU */
+.menu-sec { background:var(--ink); padding:8rem 5rem; }
+.menu-sec .label { color:var(--gold); }
+.menu-sec .label::before { background:var(--gold); }
+.menu-sec .h2 { color:var(--cream); }
+.menu-sec .body-txt { color:rgba(201,161,130,0.6); }
+
+.menu-top { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3.5rem; gap:2rem; }
+.menu-top a { font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); text-decoration:none; white-space:nowrap; border-bottom:1px solid rgba(201,151,58,0.35); padding-bottom:2px; transition:border-color 0.2s; }
+.menu-top a:hover { border-color:var(--gold); }
+
+.tabs { display:flex; border-bottom:1px solid rgba(255,255,255,0.07); margin-bottom:2.5rem; }
+.tab { background:none; border:none; font-family:'DM Sans',sans-serif; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:rgba(201,161,130,0.35); padding:0.8rem 2rem; cursor:pointer; border-bottom:1px solid transparent; margin-bottom:-1px; transition:all 0.25s; }
+.tab:hover { color:rgba(201,161,130,0.7); }
+.tab.on { color:var(--gold); border-bottom-color:var(--gold); }
+
+.menu-panel { display:none; }
+.menu-panel.on { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+
+.mc { background:#170e05; padding:2.2rem 2rem; position:relative; overflow:hidden; transition:background 0.3s; }
+.mc::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--clay); transition:width 0.4s; }
+.mc:hover { background:#1f1208; }
+.mc:hover::after { width:100%; }
+.mc-cat { font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); opacity:0.7; margin-bottom:0.9rem; }
+.mc-name { font-family:'DM Serif Display',serif; font-size:1.2rem; color:var(--cream); margin-bottom:0.55rem; }
+.mc-desc { font-family:'Libre Baskerville',serif; font-style:italic; font-size:0.9rem; color:rgba(201,161,130,0.4); line-height:1.65; margin-bottom:1.8rem; }
+.mc-price { font-size:0.95rem; font-weight:500; color:var(--clay); }
+
+/* EXPERIENCE */
+.exp-sec { display:grid; grid-template-columns:1.1fr 1fr; min-height:80vh; }
+.exp-img { position:relative; overflow:hidden; }
+.exp-img img { height:100%; object-position:center; transition:transform 0.6s ease; }
+.exp-img:hover img { transform:scale(1.03); }
+.exp-body { padding:6rem 5rem; display:flex; flex-direction:column; justify-content:center; background:var(--warm); }
+
+.features { margin-top:2.5rem; }
+.feat { display:flex; gap:1.4rem; padding:1.8rem 0; border-bottom:1px solid rgba(191,123,82,0.15); transition:padding-left 0.3s; }
+.feat:first-child { padding-top:0; }
+.feat:last-child { border-bottom:none; }
+.feat:hover { padding-left:6px; }
+.feat-n { font-family:'DM Serif Display',serif; font-style:italic; font-size:1.2rem; color:var(--clay); opacity:0.3; min-width:28px; padding-top:2px; line-height:1; }
+.feat-title { font-size:0.9rem; font-weight:500; color:var(--ink); margin-bottom:0.35rem; }
+.feat-desc { font-family:'Libre Baskerville',serif; font-style:italic; font-size:0.88rem; color:var(--fog); line-height:1.6; }
+
+/* GALLERY */
+.gallery { display:grid; grid-template-columns:2fr 1fr 1fr; grid-template-rows:300px 280px; gap:4px; }
+.gcell { overflow:hidden; position:relative; }
+.gcell:first-child { grid-row:1/3; }
+.gcell img { transition:transform 0.5s ease; }
+.gcell:hover img { transform:scale(1.06); }
+.gcap { position:absolute; inset:0; background:linear-gradient(to top,rgba(34,21,9,0.55),transparent 50%); opacity:0; transition:opacity 0.3s; display:flex; align-items:flex-end; padding:1.2rem; }
+.gcell:hover .gcap { opacity:1; }
+.gcap span { font-family:'Libre Baskerville',serif; font-style:italic; font-size:0.88rem; color:rgba(244,234,213,0.8); }
+
+/* SHOP */
+.shop-sec { background:var(--ink); padding:8rem 5rem; }
+.shop-sec .label { color:var(--gold); }
+.shop-sec .label::before { background:var(--gold); }
+.shop-sec .h2 { color:var(--cream); }
+.shop-sec .body-txt { color:rgba(201,161,130,0.55); }
+
+.shop-head { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:flex-end; margin-bottom:4rem; }
+
+.coming-pill { display:inline-flex; align-items:center; gap:0.5rem; background:rgba(201,151,58,0.1); border:1px solid rgba(201,151,58,0.25); color:var(--gold); padding:0.4rem 1rem; border-radius:100px; font-size:0.64rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:1.4rem; }
+.coming-pill .dot { width:6px; height:6px; background:var(--gold); border-radius:50%; animation:pulse 2s ease-in-out infinite; }
+
+.notify-row { display:flex; gap:0; margin-top:1.8rem; max-width:360px; }
+.n-input { flex:1; background:rgba(255,255,255,0.05); border:1px solid rgba(191,123,82,0.2); border-right:none; color:var(--cream); font-family:'DM Sans',sans-serif; font-size:0.82rem; padding:0.85rem 1.1rem; outline:none; transition:border-color 0.25s; border-radius:0; }
+.n-input::placeholder { color:rgba(201,161,130,0.3); }
+.n-input:focus { border-color:var(--clay); }
+.n-btn { background:var(--clay); border:none; color:var(--cream); font-family:'DM Sans',sans-serif; font-size:0.72rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; padding:0.85rem 1.5rem; cursor:pointer; white-space:nowrap; transition:background 0.25s; }
+.n-btn:hover { background:var(--terra); }
+
+.shop-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; }
+.scard { background:#170e05; position:relative; overflow:hidden; cursor:pointer; transition:transform 0.3s; }
+.scard:hover { transform:translateY(-4px); }
+.scard-img { height:190px; overflow:hidden; }
+.scard-img img { transition:transform 0.5s ease; }
+.scard:hover .scard-img img { transform:scale(1.07); }
+.scard-body { padding:1.3rem 1.4rem; }
+.scard-name { font-family:'DM Serif Display',serif; font-size:1.05rem; color:var(--cream); margin-bottom:0.25rem; }
+.scard-price { font-size:0.8rem; font-weight:500; color:var(--clay); }
+.scard-over { position:absolute; inset:0; background:rgba(34,21,9,0.8); backdrop-filter:blur(4px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.5rem; opacity:0; transition:opacity 0.3s; }
+.scard:hover .scard-over { opacity:1; }
+.scard-over-t { font-size:0.62rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--gold); }
+.scard-over-s { font-family:'Libre Baskerville',serif; font-style:italic; font-size:0.9rem; color:rgba(244,234,213,0.55); }
+
+/* VISIT */
+.visit-sec { display:grid; grid-template-columns:1.1fr 1fr; min-height:70vh; }
+.visit-img { position:relative; overflow:hidden; }
+.visit-img img { height:100%; object-position:center; }
+.visit-body { padding:6rem 5rem; background:var(--cream); display:flex; flex-direction:column; justify-content:center; gap:2.5rem; }
+
+.info-bl .il { font-size:0.62rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--clay); margin-bottom:0.4rem; }
+.info-bl .iv { font-family:'DM Serif Display',serif; font-size:1.15rem; color:var(--ink); line-height:1.3; }
+.info-bl .is { font-size:0.8rem; color:var(--fog); margin-top:0.15rem; }
+
+.reserve-box { background:var(--terra); padding:1.8rem 2rem; border-radius:8px; }
+.reserve-box h4 { font-family:'DM Serif Display',serif; font-style:italic; font-size:1.25rem; color:var(--cream); margin-bottom:0.35rem; }
+.reserve-box p { font-size:0.8rem; color:rgba(244,234,213,0.65); margin-bottom:1.2rem; }
+
+.btn-light { display:inline-block; background:var(--cream); color:var(--terra); padding:0.75rem 1.8rem; border-radius:100px; font-size:0.73rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; transition:all 0.25s; }
+.btn-light:hover { background:var(--ink); color:var(--cream); }
+
+/* FOOTER */
+footer { background:#0e0801; padding:5rem 5rem 2.5rem; }
+.foot-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; padding-bottom:3.5rem; border-bottom:1px solid rgba(255,255,255,0.05); margin-bottom:2rem; }
+.foot-brand .logo { font-family:'DM Serif Display',serif; font-size:1.6rem; color:var(--cream); display:block; margin-bottom:1rem; text-decoration:none; }
+.foot-brand .logo span { font-style:italic; color:var(--clay); }
+.foot-brand p { font-family:'Libre Baskerville',serif; font-style:italic; font-size:0.9rem; color:rgba(201,161,130,0.38); line-height:1.75; max-width:270px; margin-bottom:1.4rem; }
+.foot-loc { font-size:0.73rem; color:var(--clay); letter-spacing:0.08em; }
+.foot-col h5 { font-size:0.6rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold); margin-bottom:1.3rem; }
+.foot-col ul { list-style:none; display:flex; flex-direction:column; gap:0.65rem; }
+.foot-col ul li a { font-size:0.82rem; color:rgba(201,161,130,0.38); text-decoration:none; transition:color 0.2s; }
+.foot-col ul li a:hover { color:var(--cream); }
+.foot-col ul li a.hi { color:var(--gold); }
+.foot-bottom { display:flex; justify-content:space-between; align-items:center; }
+.foot-copy { font-size:0.7rem; color:rgba(201,161,130,0.2); }
+.foot-soc { display:flex; gap:1.5rem; }
+.foot-soc a { font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:rgba(201,161,130,0.25); text-decoration:none; transition:color 0.2s; }
+.foot-soc a:hover { color:var(--clay); }
+
+/* REVEAL */
+.rv { opacity:0; transform:translateY(32px); transition:opacity 0.75s ease,transform 0.75s ease; }
+.rv.d1 { transition-delay:0.1s; }
+.rv.d2 { transition-delay:0.2s; }
+.rv.vis { opacity:1; transform:none; }
+
+/* KEYFRAMES */
+@keyframes up { from{opacity:0;transform:translateY(26px)} to{opacity:1;transform:none} }
+@keyframes fadein { from{opacity:0} to{opacity:1} }
+@keyframes scrollx { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes scrollp {
+  0%{opacity:0;transform:scaleY(0);transform-origin:top}
+  40%{opacity:1;transform:scaleY(1);transform-origin:top}
+  70%{opacity:1;transform:scaleY(1);transform-origin:bottom}
+  100%{opacity:0;transform:scaleY(0);transform-origin:bottom}
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  nav,nav.scrolled{padding-left:2.5rem;padding-right:2.5rem}
+  .about-body,.exp-body,.visit-body{padding:4rem 3rem}
+  .menu-sec,.shop-sec{padding:6rem 3rem}
+  footer{padding:4rem 3rem 2rem}
+}
+@media(max-width:768px){
+  nav{padding:1.2rem 1.5rem}
+  nav.scrolled{padding:0.9rem 1.5rem}
+  .nav-links{display:none}
+  .hero-content{padding:0 2rem 5rem}
+  .hero-float{display:none}
+  .hero-h1{font-size:3rem}
+  .about{grid-template-columns:1fr}
+  .about-img-wrap{height:50vw}
+  .about-body{padding:3rem 2rem}
+  .menu-sec,.shop-sec{padding:4rem 2rem}
+  .menu-panel.on{grid-template-columns:1fr}
+  .shop-grid{grid-template-columns:1fr 1fr}
+  .exp-sec{grid-template-columns:1fr}
+  .exp-img{height:50vw}
+  .exp-body{padding:3rem 2rem}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gcell:first-child{grid-row:auto;grid-column:1/3;height:50vw}
+  .gcell{height:40vw}
+  .visit-sec{grid-template-columns:1fr}
+  .visit-img{height:50vw}
+  .visit-body{padding:3rem 2rem}
+  footer{padding:3rem 2rem 1.5rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Greta's <span>Cafetería</span></a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#exp">Experience</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+    <li><a href="#visit" class="pill">Reserve a table</a></li>
+  </ul>
+  <div class="lang-btn">
+    <button class="on" onclick="setLang('en')">EN</button>
+    <span>|</span>
+    <button onclick="setLang('es')">ES</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=1800&q=80" alt="Sayulita café terrace">
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag" id="h-tag">📍 Sayulita, Nayarit · Since 2018</div>
+    <h1 class="hero-h1" id="h-h1">Where earth<br><i>meets your cup.</i></h1>
+    <p class="hero-p" id="h-p">A gathering place for slow mornings, honest coffee, and the warmth of the Pacific coast.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-a" id="h-b1">Explore the menu</a>
+      <a href="#exp" class="btn-b" id="h-b2">Our story</a>
+    </div>
+  </div>
+  <div class="hero-float">
+    <div class="fl" id="h-fl">Open today</div>
+    <div class="fv">7am – 9pm</div>
+    <div class="fm">Town center · Walk-ins welcome</div>
+  </div>
+  <div class="scroll-ln">
+    <span>Scroll</span>
+    <div></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="tdot"></span>2 min from the beach</span>
+    <span class="ticker-item"><span class="tdot"></span>Locally sourced ingredients</span>
+    <span class="ticker-item"><span class="tdot"></span>Open 7 days a week</span>
+    <span class="ticker-item"><span class="tdot"></span>Proudly Mexican — English friendly</span>
+    <span class="ticker-item"><span class="tdot"></span>Live music on weekends</span>
+    <span class="ticker-item"><span class="tdot"></span>Organic coffee from Oaxaca</span>
+    <span class="ticker-item"><span class="tdot"></span>2 min from the beach</span>
+    <span class="ticker-item"><span class="tdot"></span>Locally sourced ingredients</span>
+    <span class="ticker-item"><span class="tdot"></span>Open 7 days a week</span>
+    <span class="ticker-item"><span class="tdot"></span>Proudly Mexican — English friendly</span>
+    <span class="ticker-item"><span class="tdot"></span>Live music on weekends</span>
+    <span class="ticker-item"><span class="tdot"></span>Organic coffee from Oaxaca</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="exp">
+  <div class="about-img-wrap rv">
+    <div class="aimg tall">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="Café interior">
+    </div>
+    <div class="aimg">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Coffee">
+    </div>
+    <div class="aimg">
+      <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&q=80" alt="Latte art">
+    </div>
+  </div>
+  <div class="about-body rv d2">
+    <div class="label" id="ab-label">Our story</div>
+    <h2 class="h2" id="ab-h2">More than<br>a café. <i>A feeling.</i></h2>
+    <p class="body-txt" id="ab-body">Greta's was born from a love of good coffee and the unhurried rhythm of Sayulita life. Nestled between the jungle and the sea, we've built a corner where travelers and locals alike come to pause, breathe, and connect — over a perfect cup.</p>
+    <div style="margin-top:2rem"><a href="#visit" class="btn-a" id="ab-btn">Find us in Sayulita</a></div>
+    <div class="stats">
+      <div class="stat"><div class="n">7+</div><div class="l">Years open</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">Mexican beans</div></div>
+      <div class="stat"><div class="n">∞</div><div class="l">Good mornings</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-sec" id="menu">
+  <div class="menu-top rv">
+    <div>
+      <div class="label" id="mn-label">The menu</div>
+      <h2 class="h2" id="mn-h2">Crafted with <i>intention.</i></h2>
+      <p class="body-txt" id="mn-body">Every cup, every bite — made slowly and with care.</p>
+    </div>
+    <a href="#" id="mn-link">Full menu ↗</a>
+  </div>
+  <div class="tabs rv d1">
+    <button class="tab on" onclick="tab('drinks',this)" id="t1">Drinks</button>
+    <button class="tab" onclick="tab('food',this)" id="t2">Food</button>
+    <button class="tab" onclick="tab('pastries',this)" id="t3">Pastries</button>
+    <button class="tab" onclick="tab('specials',this)" id="t4">Specials</button>
+  </div>
+  <div class="menu-panel on" id="p-drinks">
+    <div class="mc rv"><div class="mc-cat">Signature</div><div class="mc-name">Café de Olla</div><div class="mc-desc">Clay-pot coffee with cinnamon and piloncillo, brewed the old way.</div><div class="mc-price">$75 MXN</div></div>
+    <div class="mc rv d1"><div class="mc-cat">Cold</div><div class="mc-name">Coconut Cold Brew</div><div class="mc-desc">24-hour cold brew with Nayarit coconut water and a pinch of sea salt.</div><div class="mc-price">$95 MXN</div></div>
+    <div class="mc rv d2"><div class="mc-cat">Hot</div><div class="mc-name">Cortado de Origen</div><div class="mc-desc">Single-origin espresso from Oaxacan highlands, touch of steamed milk.</div><div class="mc-price">$80 MXN</div></div>
+    <div class="mc rv"><div class="mc-cat">Specialty</div><div class="mc-name">Mezcal Latte</div><div class="mc-desc">Espresso, smoked mezcal syrup, oat milk. A nod to the coast.</div><div class="mc-price">$115 MXN</div></div>
+    <div class="mc rv d1"><div class="mc-cat">Cold</div><div class="mc-name">Agua de Tamarindo</div><div class="mc-desc">House-made tamarind water with chili rim. Refreshing and bold.</div><div class="mc-price">$65 MXN</div></div>
+    <div class="mc rv d2" style="display:flex;align-items:center;justify-content:center;border:1px dashed rgba(201,151,58,0.12)"><div style="text-align:center"><p style="font-family:'DM Serif Display',serif;font-style:italic;color:rgba(201,151,58,0.35);font-size:1.05rem;margin-bottom:0.5rem">& more</p><a href="#" style="font-size:0.68rem;letter-spacing:0.18em;color:var(--gold);text-decoration:none;text-transform:uppercase;border-bottom:1px solid rgba(201,151,58,0.3);padding-bottom:2px">Full menu →</a></div></div>
+  </div>
+  <div class="menu-panel" id="p-food">
+    <div class="mc"><div class="mc-cat">Savory</div><div class="mc-name">Tostada de Aguacate</div><div class="mc-desc">Blue corn tostada, smashed avocado, epazote oil, fresh chili and lime.</div><div class="mc-price">$110 MXN</div></div>
+    <div class="mc"><div class="mc-cat">Bowl</div><div class="mc-name">Açaí Bowl</div><div class="mc-desc">Amazonian açaí, tropical fruits, house granola, raw honey.</div><div class="mc-price">$130 MXN</div></div>
+    <div class="mc"><div class="mc-cat">Savory</div><div class="mc-name">Huevos con Nopal</div><div class="mc-desc">Scrambled eggs, grilled nopal, salsa verde, handmade tortillas.</div><div class="mc-price">$120 MXN</div></div>
+    <div class="mc"><div class="mc-cat">Light</div><div class="mc-name">Granola de la Casa</div><div class="mc-desc">House granola, local yogurt, seasonal fruits, wildflower honey.</div><div class="mc-price">$95 MXN</div></div>
+    <div class="mc"><div class="mc-cat">Toast</div><div class="mc-name">Pan de Masa Madre</div><div class="mc-desc">Sourdough toast with heirloom tomato, olive oil and fleur de sel.</div><div class="mc-price">$90 MXN</div></div>
+    <div class="mc" style="display:flex;align-items:center;justify-content:center"><a href="#" style="font-size:0.68rem;letter-spacing:0.18em;color:var(--gold);text-decoration:none;text-transform:uppercase">Full menu →</a></div>
+  </div>
+  <div class="menu-panel" id="p-pastries">
+    <div class="mc"><div class="mc-cat">Baked daily</div><div class="mc-name">Conchas de la Casa</div><div class="mc-desc">Freshly baked daily — vanilla, chocolate and seasonal flavors.</div><div class="mc-price">$45 MXN</div></div>
+    <div class="mc"><div class="mc-cat">Seasonal</div><div class="mc-name">Pay de Tamarindo</div><div class="mc-desc">House tamarind tart with brown butter crust and sea salt finish.</div><div class="mc-price">$85 MXN</div></div>
+    <div class="mc"><div class="mc-cat">Baked daily</div><div class="mc-name">Croissant de Cajeta</div><div class="mc-desc">Buttery croissant filled with house-made goat milk caramel.</div><div class="mc-price">$75 MXN</div></div>
+  </div>
+  <div class="menu-panel" id="p-specials">
+    <div class="mc" style="border:1px solid rgba(201,151,58,0.15)"><div class="mc-cat" style="color:var(--clay)">Weekend only</div><div class="mc-name">Brunch Completo</div><div class="mc-desc">Huevos, nopal, frijoles, tostadas, granola and your choice of drink.</div><div class="mc-price">$280 MXN</div></div>
+    <div class="mc"><div class="mc-cat">Chef's special</div><div class="mc-name">Changes weekly</div><div class="mc-desc">Ask your server what's in season. We always surprise.</div><div class="mc-price">Varies</div></div>
+    <div class="mc" style="display:flex;align-items:center;justify-content:center"><a href="#visit" style="font-size:0.68rem;letter-spacing:0.18em;color:var(--gold);text-decoration:none;text-transform:uppercase">Come in & ask us →</a></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-sec">
+  <div class="exp-img rv">
+    <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=900&q=80" alt="Café experience">
+  </div>
+  <div class="exp-body rv d2">
+    <div class="label" id="ex-label">The experience</div>
+    <h2 class="h2" id="ex-h2">A space designed<br>for <i>slowness.</i></h2>
+    <p class="body-txt" id="ex-body">We've thought carefully about every corner of Greta's — the light, the scent, the sound — as an invitation to pause.</p>
+    <div class="features">
+      <div class="feat"><div class="feat-n">01</div><div><div class="feat-title">A terrace facing the jungle</div><div class="feat-desc">Morning light through the palms. Birdsong. Your coffee. Nowhere else to be.</div></div></div>
+      <div class="feat"><div class="feat-n">02</div><div><div class="feat-title">Local artisan goods</div><div class="feat-desc">Pottery, textiles and prints from Nayarit artists, available in-store.</div></div></div>
+      <div class="feat"><div class="feat-n">03</div><div><div class="feat-title">Live music on weekends</div><div class="feat-desc">Friday & Saturday evenings. Acoustic sets, mezcal and good conversation.</div></div></div>
+      <div class="feat"><div class="feat-n">04</div><div><div class="feat-title">Pet & family friendly</div><div class="feat-desc">Our terrace welcomes your furry companions. Kids eat free on Sundays.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery" id="gallery">
+  <div class="gcell"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900&q=80" alt="Morning light"><div class="gcap"><span>The morning light</span></div></div>
+  <div class="gcell"><img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=600&q=80" alt="Drinks"><div class="gcap"><span>Our drinks</span></div></div>
+  <div class="gcell"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Brunch"><div class="gcap"><span>Weekend brunch</span></div></div>
+  <div class="gcell"><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=600&q=80" alt="Coffee ritual"><div class="gcap"><span>The ritual</span></div></div>
+  <div class="gcell"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Sayulita"><div class="gcap"><span>Sayulita</span></div></div>
+</div>
+
+<!-- SHOP -->
+<section class="shop-sec" id="shop">
+  <div class="shop-head">
+    <div class="rv">
+      <div class="coming-pill"><div class="dot"></div><span>Coming soon</span></div>
+      <div class="label" id="sh-label">Online shop</div>
+      <h2 class="h2" id="sh-h2">Greta's <i>at home.</i></h2>
+      <p class="body-txt" id="sh-body">We're brewing something special. Soon you'll be able to bring a piece of Sayulita home — coffee blends, merch and gift kits, shipped anywhere.</p>
+    </div>
+    <div class="rv d2">
+      <p style="font-family:'Libre Baskerville',serif;font-style:italic;color:rgba(201,161,130,0.4);font-size:0.95rem;margin-bottom:1.2rem" id="sh-notify">Be the first to know:</p>
+      <div class="notify-row">
+        <input type="email" class="n-input" id="n-email" placeholder="your@email.com">
+        <button class="n-btn" id="n-btn">Notify me</button>
+      </div>
+    </div>
+  </div>
+  <div class="shop-grid rv">
+    <div class="scard"><div class="scard-img"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80" alt="House Blend"></div><div class="scard-body"><div class="scard-name">House Blend</div><div class="scard-price">from $220 MXN</div></div><div class="scard-over"><span class="scard-over-t">Coming soon</span><span class="scard-over-s">We're working on it</span></div></div>
+    <div class="scard"><div class="scard-img"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&q=80" alt="Merch"></div><div class="scard-body"><div class="scard-name">Merch</div><div class="scard-price">from $380 MXN</div></div><div class="scard-over"><span class="scard-over-t">Coming soon</span><span class="scard-over-s">We're working on it</span></div></div>
+    <div class="scard"><div class="scard-img"><img src="https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?w=500&q=80" alt="Single Origin"></div><div class="scard-body"><div class="scard-name">Single Origin</div><div class="scard-price">from $295 MXN</div></div><div class="scard-over"><span class="scard-over-t">Coming soon</span><span class="scard-over-s">We're working on it</span></div></div>
+    <div class="scard"><div class="scard-img"><img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=500&q=80" alt="Gift Kit"></div><div class="scard-body"><div class="scard-name">Gift Kit</div><div class="scard-price">from $650 MXN</div></div><div class="scard-over"><span class="scard-over-t">Coming soon</span><span class="scard-over-s">We're working on it</span></div></div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit-sec" id="visit">
+  <div class="visit-img rv">
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&q=80" alt="Sayulita street">
+  </div>
+  <div class="visit-body rv d2">
+    <div>
+      <div class="label" id="vs-label">Come find us</div>
+      <h2 class="h2" id="vs-h2">We're waiting<br>for <i>you.</i></h2>
+    </div>
+    <div class="info-bl"><div class="il" id="vs-hours-l">Hours</div><div class="iv">Monday – Sunday</div><div class="is">7:00 am – 9:00 pm · Kitchen closes 8:30 pm</div></div>
+    <div class="info-bl"><div class="il" id="vs-loc-l">Location</div><div class="iv">Calle Miramar s/n</div><div class="is">Sayulita, Nayarit, México CP 63734</div></div>
+    <div class="info-bl"><div class="il">Contact</div><div class="iv" style="font-size:1rem">hello@gretas.mx</div><div class="is">+52 (329) 000-0000</div></div>
+    <div class="reserve-box">
+      <h4 id="vs-res-t">Reserve your table</h4>
+      <p id="vs-res-b">For groups of 4 or more, we recommend booking in advance.</p>
+      <a href="mailto:hello@gretas.mx" class="btn-light" id="vs-res-btn">Send a reservation</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a href="#" class="logo">Greta's <span>Cafetería</span></a>
+      <p>A corner of Sayulita where time slows down and every cup tells a story.</p>
+      <div class="foot-loc">📍 Sayulita, Nayarit, México</div>
+    </div>
+    <div class="foot-col"><h5>Visit</h5><ul><li><a href="#menu">Menu</a></li><li><a href="#visit">Hours & Location</a></li><li><a href="#visit">Reservations</a></li><li><a href="#exp">Events</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
+    <div class="foot-col"><h5>Shop</h5><ul><li><a href="#shop">Coffee Blends</a></li><li><a href="#shop">Merchandise</a></li><li><a href="#shop">Gift Cards</a></li><li><a href="#shop" class="hi">Notify me ✦</a></li></ul></div>
+    <div class="foot-col"><h5>Connect</h5><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">TripAdvisor</a></li><li><a href="mailto:hello@gretas.mx">hello@gretas.mx</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <p class="foot-copy">© 2025 Greta's Cafetería · Sayulita, México. All rights reserved.</p>
+    <div class="foot-soc"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">TripAdvisor</a></div>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50));
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); }), { threshold: 0.12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+function tab(id, btn) {
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('on'));
+  document.getElementById('p-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+
+document.getElementById('n-btn').addEventListener('click', function() {
+  const v = document.getElementById('n-email').value.trim();
+  if (!v || !v.includes('@')) { document.getElementById('n-email').style.borderColor = '#965438'; return; }
+  this.textContent = '✓ You\'re on the list!';
+  this.style.background = '#5C6B48';
+  this.disabled = true;
+  document.getElementById('n-email').disabled = true;
+  document.getElementById('n-email').style.opacity = '0.4';
+});
+
+const T = {
+  en: { 'h-tag':'📍 Sayulita, Nayarit · Since 2018','h-h1':'Where earth<br><i>meets your cup.</i>','h-p':'A gathering place for slow mornings, honest coffee, and the warmth of the Pacific coast.','h-b1':'Explore the menu','h-b2':'Our story','h-fl':'Open today','ab-label':'Our story','ab-h2':'More than<br>a café. <i>A feeling.</i>','ab-body':'Greta\'s was born from a love of good coffee and the unhurried rhythm of Sayulita life. Nestled between the jungle and the sea, we\'ve built a corner where travelers and locals alike come to pause, breathe, and connect — over a perfect cup.','ab-btn':'Find us in Sayulita','mn-label':'The menu','mn-h2':'Crafted with <i>intention.</i>','mn-body':'Every cup, every bite — made slowly and with care.','mn-link':'Full menu ↗','t1':'Drinks','t2':'Food','t3':'Pastries','t4':'Specials','ex-label':'The experience','ex-h2':'A space designed<br>for <i>slowness.</i>','ex-body':'We\'ve thought carefully about every corner of Greta\'s — the light, the scent, the sound — as an invitation to pause.','sh-label':'Online shop','sh-h2':'Greta\'s <i>at home.</i>','sh-body':'We\'re brewing something special. Soon you\'ll be able to bring a piece of Sayulita home — coffee blends, merch and gift kits, shipped anywhere.','sh-notify':'Be the first to know:','n-btn':'Notify me','vs-label':'Come find us','vs-h2':'We\'re waiting<br>for <i>you.</i>','vs-hours-l':'Hours','vs-loc-l':'Location','vs-res-t':'Reserve your table','vs-res-b':'For groups of 4 or more, we recommend booking in advance.','vs-res-btn':'Send a reservation' },
+  es: { 'h-tag':'📍 Sayulita, Nayarit · Desde 2018','h-h1':'Donde la tierra<br><i>abraza tu taza.</i>','h-p':'Un rincón para las mañanas lentas, café de verdad y el calor de la costa del Pacífico.','h-b1':'Ver el menú','h-b2':'Nuestra historia','h-fl':'Hoy abrimos','ab-label':'Nuestra historia','ab-h2':'Más que<br>un café. <i>Un sentimiento.</i>','ab-body':'Greta\'s nació de un amor por el buen café y el ritmo pausado de Sayulita. Entre la selva y el mar, construimos un rincón donde viajeros y locales vienen a detenerse, respirar y conectar — sobre una taza perfecta.','ab-btn':'Encuéntranos en Sayulita','mn-label':'El menú','mn-h2':'Preparado con <i>intención.</i>','mn-body':'Cada taza, cada bocado — hecho con calma y cuidado.','mn-link':'Menú completo ↗','t1':'Bebidas','t2':'Comida','t3':'Pasteles','t4':'Especiales','ex-label':'La experiencia','ex-h2':'Un espacio diseñado<br>para la <i>calma.</i>','ex-body':'Pensamos cada rincón de Greta\'s — la luz, el aroma, el sonido — como una invitación a detenerte.','sh-label':'Tienda en línea','sh-h2':'Greta\'s <i>en casa.</i>','sh-body':'Estamos preparando algo especial. Pronto podrás llevar un pedacito de Sayulita a casa — cafés, merch y cajas de regalo, con envío a todo el mundo.','sh-notify':'Sé el primero en saber:','n-btn':'Avisarme','vs-label':'Ven a visitarnos','vs-h2':'Te estamos<br><i>esperando.</i>','vs-hours-l':'Horario','vs-loc-l':'Dirección','vs-res-t':'Reserva tu mesa','vs-res-b':'Para grupos de 4 o más, te recomendamos reservar con anticipación.','vs-res-btn':'Enviar reservación' }
+};
+
+function setLang(lang) {
+  Object.entries(T[lang]).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = val;
+  });
+  document.querySelectorAll('.lang-btn button').forEach((b,i) => b.classList.toggle('on',(lang==='en'&&i===0)||(lang==='es'&&i===1)));
+}
+</script>
+</body>
+</html>
